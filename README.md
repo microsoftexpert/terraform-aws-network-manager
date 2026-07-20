@@ -58,13 +58,13 @@ Whether it's a star, a professional connection, or a coffee, every gesture helps
 
 ```mermaid
 flowchart LR
- VPC["tf-mod-aws-vpc"] --> NM["tf-mod-aws-network-manager"]
- TGW["tf-mod-aws-transit-gateway"] --> NM
- VPN["tf-mod-aws-vpn"] --> NM
- DX["tf-mod-aws-dx"] --> NM
+ VPC["terraform-aws-vpc"] --> NM["terraform-aws-network-manager"]
+ TGW["terraform-aws-transit-gateway"] --> NM
+ VPN["terraform-aws-vpn"] --> NM
+ DX["terraform-aws-dx"] --> NM
  PL["aws_ec2_managed_prefix_list (caller-managed)"] --> NM
  NM --> RAM["Cross-account RAM shares"]
- NM --> R53R["tf-mod-aws-route53-resolver (on-prem DNS)"]
+ NM --> R53R["terraform-aws-route53-resolver (on-prem DNS)"]
 
  style NM fill:#FF9900,color:#fff
 ```
@@ -163,7 +163,7 @@ flowchart TD
 ## 📁 Module Structure
 
 ```
-tf-mod-aws-network-manager/
+terraform-aws-network-manager/
 ├── providers.tf
 ├── variables.tf
 ├── main.tf
@@ -178,7 +178,7 @@ tf-mod-aws-network-manager/
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name                       = "corp-cloud-wan"
   global_network_description = "global network backbone"
@@ -210,12 +210,12 @@ module "network_manager" {
 
 | Input | Type | Source module |
 |---|---|---|
-| `vpc_attachments[*].vpc_arn` / `subnet_arns` | `string` / `list(string)` | `tf-mod-aws-vpc` |
-| `site_to_site_vpn_attachments[*].vpn_connection_arn` | `string` | `tf-mod-aws-vpn` |
-| `customer_gateway_associations[*].customer_gateway_arn` | `string` | `tf-mod-aws-vpn` |
-| `dx_gateway_attachments[*].direct_connect_gateway_arn` | `string` | `tf-mod-aws-dx` |
-| `transit_gateway_registrations` / `transit_gateway_peerings[*].transit_gateway_arn` | `string` | `tf-mod-aws-transit-gateway` |
-| `transit_gateway_route_table_attachments[*].transit_gateway_route_table_arn` | `string` | `tf-mod-aws-transit-gateway` |
+| `vpc_attachments[*].vpc_arn` / `subnet_arns` | `string` / `list(string)` | `terraform-aws-vpc` |
+| `site_to_site_vpn_attachments[*].vpn_connection_arn` | `string` | `terraform-aws-vpn` |
+| `customer_gateway_associations[*].customer_gateway_arn` | `string` | `terraform-aws-vpn` |
+| `dx_gateway_attachments[*].direct_connect_gateway_arn` | `string` | `terraform-aws-dx` |
+| `transit_gateway_registrations` / `transit_gateway_peerings[*].transit_gateway_arn` | `string` | `terraform-aws-transit-gateway` |
+| `transit_gateway_route_table_attachments[*].transit_gateway_route_table_arn` | `string` | `terraform-aws-transit-gateway` |
 | `prefix_list_associations[*].prefix_list_arn` | `string` | caller-managed `aws_ec2_managed_prefix_list` |
 
 ### Emits
@@ -239,7 +239,7 @@ See `SCOPE.md` for the complete Consumes/Emits tables (all 19 resource types).
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "sandbox-cloud-wan"
 }
@@ -268,7 +268,7 @@ data "aws_networkmanager_core_network_policy_document" "this" {
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name                         = "corp-cloud-wan"
   core_network_policy_document = data.aws_networkmanager_core_network_policy_document.this.json
@@ -281,7 +281,7 @@ module "network_manager" {
 ```hcl
 # Pass 1
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name               = "corp-cloud-wan"
   create_base_policy = true
@@ -300,7 +300,7 @@ module "network_manager" {
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -322,7 +322,7 @@ module "network_manager" {
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -349,7 +349,7 @@ module "network_manager" {
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -376,16 +376,16 @@ module "network_manager" {
 ```
 </details>
 
-<details><summary><strong>7 · Site-to-Site VPN attachment (wiring from tf-mod-aws-vpn)</strong></summary>
+<details><summary><strong>7 · Site-to-Site VPN attachment (wiring from terraform-aws-vpn)</strong></summary>
 
 ```hcl
 module "vpn_branch1" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-vpn?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-vpn?ref=v1.0.0"
   #... transit_gateway_id or vpc_id path...
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -404,7 +404,7 @@ module "network_manager" {
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -422,7 +422,7 @@ module "network_manager" {
 
 ```hcl
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -458,7 +458,7 @@ resource "aws_ec2_managed_prefix_list" "corp_cidrs" {
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -474,7 +474,7 @@ module "network_manager" {
 ```hcl
 # In the core-network-owning account's provider:
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -499,7 +499,7 @@ provider "aws" {
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
   tags = { environment = "shared-services" } # merges with default_tags; resource tags win on key conflict
@@ -534,7 +534,7 @@ locals {
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name = "corp-cloud-wan"
 
@@ -562,17 +562,17 @@ import {
 
 ```hcl
 module "app_vpc" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-vpc?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-vpc?ref=v1.0.0"
   #...
 }
 
 module "tgw" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-transit-gateway?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-transit-gateway?ref=v1.0.0"
   #...
 }
 
 module "vpn_branch1" {
-  source             = "git::https://github.com/microsoftexpert/tf-mod-aws-vpn?ref=v1.0.0"
+  source             = "git::https://github.com/microsoftexpert/terraform-aws-vpn?ref=v1.0.0"
   transit_gateway_id = module.tgw.id
   #...
 }
@@ -590,7 +590,7 @@ data "aws_networkmanager_core_network_policy_document" "this" {
 }
 
 module "network_manager" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-aws-network-manager?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-aws-network-manager?ref=v1.0.0"
 
   name                         = "corp-cloud-wan"
   core_network_policy_document = data.aws_networkmanager_core_network_policy_document.this.json
@@ -718,7 +718,7 @@ module "network_manager" {
 ## 🚀 Runbook
 
 ```powershell
-cd tf-mod-aws-network-manager
+cd terraform-aws-network-manager
 terraform init -backend=false
 terraform validate
 terraform fmt -check

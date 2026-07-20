@@ -1,5 +1,5 @@
 ###############################################################################
-# tf-mod-aws-network-manager — variables
+# terraform-aws-network-manager — variables
 #
 # Composite AWS Network Manager / Cloud WAN module. Keystone chain:
 # aws_networkmanager_global_network.this (account-wide container)
@@ -12,7 +12,7 @@
 # Cross-references to a sibling collection created by THIS module accept
 # either the module-local `*_key` (looked up in main.tf) or an externally
 # managed `*_id`/`*_arn` — exactly one of each pair, mirroring the
-# tf-mod-aws-transit-gateway attachment_key / transit_gateway_attachment_id
+# terraform-aws-transit-gateway attachment_key / transit_gateway_attachment_id
 # pattern.
 ###############################################################################
 
@@ -311,8 +311,8 @@ to the Cloud WAN core network. The key is referenced in the vpc_attachment_ids
 output. Requires the core network to have a LIVE policy (or create_base_policy
 = true) before these can be created — see var.core_network_policy_document.
 
- - vpc_arn: ARN of the VPC to attach. FORCE-NEW. From tf-mod-aws-vpc. (required)
- - subnet_arns: one subnet ARN per AZ to make reachable. From tf-mod-aws-vpc. (required)
+ - vpc_arn: ARN of the VPC to attach. FORCE-NEW. From terraform-aws-vpc. (required)
+ - subnet_arns: one subnet ARN per AZ to make reachable. From terraform-aws-vpc. (required)
  - options.appliance_mode_support: keep flow symmetry through a stateful appliance. (default false)
  - options.dns_support: DNS resolution for this attachment. (default true)
  - options.ipv6_support: IPv6 routing for this attachment. (default false)
@@ -438,7 +438,7 @@ EOT
 ###############################################################################
 # Site-to-Site VPN attachments (child collection — for_each over map(object))
 #
-# Attaches an EXISTING aws_vpn_connection (owned by tf-mod-aws-vpn) to the
+# Attaches an EXISTING aws_vpn_connection (owned by terraform-aws-vpn) to the
 # core network. This module does not create the VPN connection itself.
 ###############################################################################
 
@@ -449,7 +449,7 @@ each rendered as one aws_networkmanager_site_to_site_vpn_attachment. The key
 appears in the site_to_site_vpn_attachment_ids output.
 
  - vpn_connection_arn: ARN of an EXISTING aws_vpn_connection. FORCE-NEW.
- Wire from tf-mod-aws-vpn (arn output). (required)
+ Wire from terraform-aws-vpn (arn output). (required)
  - routing_policy_label: label applied for traffic routing decisions. FORCE-NEW. (default null)
  - tags: per-attachment tags, merged over var.tags. (default {})
 
@@ -468,7 +468,7 @@ EOT
 ###############################################################################
 # Direct Connect gateway attachments (child collection — for_each over map(object))
 #
-# Attaches an EXISTING Direct Connect gateway (owned by tf-mod-aws-dx) to the
+# Attaches an EXISTING Direct Connect gateway (owned by terraform-aws-dx) to the
 # core network.
 ###############################################################################
 
@@ -479,7 +479,7 @@ label, each rendered as one aws_networkmanager_dx_gateway_attachment. The key
 appears in the dx_gateway_attachment_ids output.
 
  - direct_connect_gateway_arn: ARN of an EXISTING Direct Connect gateway.
- Wire from tf-mod-aws-dx. (required)
+ Wire from terraform-aws-dx. (required)
  - edge_locations: one or more core network edge Regions to
  associate with this attachment. (required)
  - routing_policy_label: label applied for traffic routing decisions. FORCE-NEW. (default null)
@@ -501,7 +501,7 @@ EOT
 ###############################################################################
 # Transit Gateway registrations (child collection — for_each over map(object))
 #
-# Registers an EXISTING Transit Gateway (owned by tf-mod-aws-transit-gateway)
+# Registers an EXISTING Transit Gateway (owned by terraform-aws-transit-gateway)
 # into the global network. This is the FIRST step of migrating a TGW-based
 # hub-and-spoke into Cloud WAN; it does not by itself create a data-plane path
 # — see var.transit_gateway_peerings for that.
@@ -517,7 +517,7 @@ additional attributes beyond its own id).
 
  - transit_gateway_arn: ARN of an EXISTING Transit Gateway, owned by the
  SAME account as the global network. Wire from
- tf-mod-aws-transit-gateway (arn output). (required)
+ terraform-aws-transit-gateway (arn output). (required)
 
  transit_gateway_registrations = {
  legacy_hub = { transit_gateway_arn = module.tgw.arn }
@@ -551,7 +551,7 @@ Regions (surfaced read-only in the transit_gateway_peering_edge_locations
 output).
 
  - transit_gateway_arn: ARN of an EXISTING Transit Gateway. Wire from
- tf-mod-aws-transit-gateway (arn output). (required)
+ terraform-aws-transit-gateway (arn output). (required)
  - tags: per-peering tags, merged over var.tags. (default {})
 
  transit_gateway_peerings = {
@@ -585,7 +585,7 @@ the transit_gateway_route_table_attachment_ids output.
  - peering_id: external TGW peering id. Set this OR peering_key.
  - transit_gateway_route_table_arn: ARN of the TGW route table to attach.
  FORCE-NEW. Wire from
- tf-mod-aws-transit-gateway (route_table_arns output). (required)
+ terraform-aws-transit-gateway (route_table_arns output). (required)
  - routing_policy_label: label applied for traffic routing decisions. FORCE-NEW. (default null)
  - tags: per-attachment tags, merged over var.tags. (default {})
 
@@ -612,7 +612,7 @@ EOT
 # Customer gateway associations (child collection — for_each over map(object))
 #
 # Associates an EXISTING customer gateway (the on-prem VPN device identity,
-# owned by tf-mod-aws-vpn) with a device (and optionally a link) so the
+# owned by terraform-aws-vpn) with a device (and optionally a link) so the
 # Network Manager topology view reflects which physical device terminates
 # which VPN.
 ###############################################################################
@@ -624,7 +624,7 @@ each rendered as one aws_networkmanager_customer_gateway_association. This
 resource exposes no additional attributes; it purely wires topology metadata.
 
  - customer_gateway_arn: ARN of an EXISTING customer gateway. Wire from
- tf-mod-aws-vpn (customer_gateway_arn output). (required)
+ terraform-aws-vpn (customer_gateway_arn output). (required)
  - device_key / device_id: device this customer gateway is associated with.
  Set exactly one.
  - link_key / link_id: OPTIONAL link (must belong to the same device).

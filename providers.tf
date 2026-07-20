@@ -27,7 +27,7 @@ terraform {
 #
 # vpc_attachments, connect_attachments, etc. that live in a DIFFERENT Region
 # than this module's provider still need their referenced VPC/subnet ARNs to
-# come from a `tf-mod-aws-vpc` call made against a provider pointed at that
+# come from a `terraform-aws-vpc` call made against a provider pointed at that
 # Region — pass `providers = { aws = aws.<region_alias> }` on that VPC module
 # call, and simply pass the resulting ARNs into this module's variables. Only
 # the *referenced* ARNs cross Regions; this module's own resources are all

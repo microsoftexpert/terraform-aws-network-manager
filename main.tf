@@ -1,5 +1,5 @@
 ###############################################################################
-# tf-mod-aws-network-manager — main
+# terraform-aws-network-manager — main
 #
 # Keystones: aws_networkmanager_global_network.this (account-wide container),
 # aws_networkmanager_core_network.this (singleton Cloud WAN backbone), and the

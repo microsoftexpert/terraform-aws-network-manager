@@ -1,5 +1,5 @@
 ###############################################################################
-# tf-mod-aws-network-manager — outputs
+# terraform-aws-network-manager — outputs
 #
 # Primary outputs are the global network's id + arn (the keystone container),
 # plus the core network's id + arn (the Cloud WAN backbone most cross-module
@@ -22,7 +22,7 @@ output "arn" {
 }
 
 output "global_network_id" {
- description = "Alias of id, for explicit cross-module wiring (tf-mod-aws-transit-gateway registrations, tf-mod-aws-vpn customer gateway associations)."
+ description = "Alias of id, for explicit cross-module wiring (terraform-aws-transit-gateway registrations, terraform-aws-vpn customer gateway associations)."
  value = aws_networkmanager_global_network.this.id
 }
 

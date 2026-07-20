@@ -1,4 +1,4 @@
-# tf-mod-aws-network-manager — SCOPE
+# terraform-aws-network-manager — SCOPE
 
 Composite module for **AWS Network Manager / Cloud WAN** — a global-scale,
 SD-WAN-like backbone that unifies VPCs, Transit Gateways, Direct Connect,
@@ -61,14 +61,14 @@ network (7):**
 
 ## Out-of-scope resources (consumed by reference)
 
-- **Transit Gateway** (`aws_ec2_transit_gateway`) — from `tf-mod-aws-transit-gateway`,
+- **Transit Gateway** (`aws_ec2_transit_gateway`) — from `terraform-aws-transit-gateway`,
   referenced by ARN in `transit_gateway_registrations` / `transit_gateway_peerings`
-- **Transit Gateway route table** — from `tf-mod-aws-transit-gateway`,
+- **Transit Gateway route table** — from `terraform-aws-transit-gateway`,
   referenced by ARN in `transit_gateway_route_table_attachments`
-- **VPC / subnets** — from `tf-mod-aws-vpc`, referenced by ARN in `vpc_attachments`
-- **Site-to-Site VPN connection + customer gateway** — from `tf-mod-aws-vpn`,
+- **VPC / subnets** — from `terraform-aws-vpc`, referenced by ARN in `vpc_attachments`
+- **Site-to-Site VPN connection + customer gateway** — from `terraform-aws-vpn`,
   referenced by ARN in `site_to_site_vpn_attachments` / `customer_gateway_associations`
-- **Direct Connect gateway** — from `tf-mod-aws-dx`, referenced by ARN in
+- **Direct Connect gateway** — from `terraform-aws-dx`, referenced by ARN in
   `dx_gateway_attachments`
 - **EC2 managed prefix list** — referenced by ARN in `prefix_list_associations`
   (owned by whichever module manages the caller's prefix lists; not a
@@ -83,14 +83,14 @@ network (7):**
 
 | Input | Type | Source module |
 |---|---|---|
-| `vpc_attachments[*].vpc_arn` | `string` (VPC ARN) | `tf-mod-aws-vpc` |
-| `vpc_attachments[*].subnet_arns` | `list(string)` (subnet ARNs) | `tf-mod-aws-vpc` |
-| `site_to_site_vpn_attachments[*].vpn_connection_arn` | `string` | `tf-mod-aws-vpn` |
-| `customer_gateway_associations[*].customer_gateway_arn` | `string` | `tf-mod-aws-vpn` |
-| `dx_gateway_attachments[*].direct_connect_gateway_arn` | `string` | `tf-mod-aws-dx` |
-| `transit_gateway_registrations[*].transit_gateway_arn` | `string` | `tf-mod-aws-transit-gateway` |
-| `transit_gateway_peerings[*].transit_gateway_arn` | `string` | `tf-mod-aws-transit-gateway` |
-| `transit_gateway_route_table_attachments[*].transit_gateway_route_table_arn` | `string` | `tf-mod-aws-transit-gateway` |
+| `vpc_attachments[*].vpc_arn` | `string` (VPC ARN) | `terraform-aws-vpc` |
+| `vpc_attachments[*].subnet_arns` | `list(string)` (subnet ARNs) | `terraform-aws-vpc` |
+| `site_to_site_vpn_attachments[*].vpn_connection_arn` | `string` | `terraform-aws-vpn` |
+| `customer_gateway_associations[*].customer_gateway_arn` | `string` | `terraform-aws-vpn` |
+| `dx_gateway_attachments[*].direct_connect_gateway_arn` | `string` | `terraform-aws-dx` |
+| `transit_gateway_registrations[*].transit_gateway_arn` | `string` | `terraform-aws-transit-gateway` |
+| `transit_gateway_peerings[*].transit_gateway_arn` | `string` | `terraform-aws-transit-gateway` |
+| `transit_gateway_route_table_attachments[*].transit_gateway_route_table_arn` | `string` | `terraform-aws-transit-gateway` |
 | `prefix_list_associations[*].prefix_list_arn` | `string` | caller-managed `aws_ec2_managed_prefix_list` |
 | `core_network_policy_document` | `string` (JSON) | caller, ideally built via the `aws_networkmanager_core_network_policy_document` data source |
 
@@ -250,7 +250,7 @@ AWS on first use of the global network (see AWS Prerequisites).
   sibling collection created by this module (site, device, link, attachment,
   peering) accepts either a local `*_key` (resolved against this module's own
   resources) or an external `*_id`/`*_arn`, mirroring the established
-  `tf-mod-aws-transit-gateway` pattern — this lets one call attach both
+  `terraform-aws-transit-gateway` pattern — this lets one call attach both
   module-managed sites/devices AND already-existing ones.
 - **Four resources added beyond the initial design pass** —
   `transit_gateway_route_table_attachment`, `customer_gateway_association`,
